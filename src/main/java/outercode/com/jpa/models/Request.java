@@ -17,6 +17,10 @@ public class Request {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @ManyToOne
+    @JoinColumn(name = "client_id")
+    private Client client;
     private LocalDateTime orderDate;
     private LocalDateTime conclusionDate;
     private Integer invoiceId;

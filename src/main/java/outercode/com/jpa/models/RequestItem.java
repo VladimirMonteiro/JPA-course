@@ -1,10 +1,7 @@
 package outercode.com.jpa.models;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -20,8 +17,14 @@ public class RequestItem {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private Integer requestId;
-    private Integer productId;
+
+    @ManyToOne
+    @JoinColumn(name = "request_id")
+    private Request request;
+
+    @ManyToOne
+    @JoinColumn(name = "product_id")
+    private Product product;
     private BigDecimal priceProduct;
     private Integer quantity;
 }

@@ -1,10 +1,10 @@
 package outercode.com.jpa.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -18,5 +18,11 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private String name;
-    private Integer FatherCategoryId;
+
+    @ManyToOne
+    @JoinColumn(name = "father_category_id")
+    private Category fatherCategory;
+
+    @OneToMany(mappedBy = "fatherCategory")
+    private List<Category> categories = new ArrayList<>();
 }
